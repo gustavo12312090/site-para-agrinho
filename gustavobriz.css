@@ -1,0 +1,127 @@
+style.css:root {
+    --primary: #2e7d32;
+    --primary-light: #4caf50;
+    --background: #f1f8e9;
+    --surface: #ffffff;
+    --text: #263238;
+    --accent: #ff9800;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+}
+
+.panel {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--background);
+    padding-bottom: 5px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background: var(--background);
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.metric-card span {
+    display: block;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.metric-card strong {
+    font-size: 1.4rem;
+    color: var(--primary);
+}
+
+.decision-box {
+    background: #fff3e0;
+    border-left: 5px solid var(--accent);
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-green { background: var(--primary); color: white; }
+.btn-green:hover { background: #1b5e20; }
+.btn-orange { background: var(--accent); color: white; }
+.btn-orange:hover { background: #e65100; }
+
+#log-list {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+#log-list li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 5px;
+}
+
+.positive { color: #2e7d32; font-weight: bold; }
+.negative { color: #c62828; font-weight: bold; }

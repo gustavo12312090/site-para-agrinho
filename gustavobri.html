@@ -1,0 +1,115 @@
+script.js// Estado inicial da simulação
+const fazenda = {
+    produtividade: 100,
+    solo: 100,
+    agua: 100,
+    capital: 50000,
+    fase: 1
+};
+
+// Banco de cenários baseado nos desafios do Agronegócio Sustentável
+const cenarios = {
+    2: {
+        titulo: "Cenário 2: Controle de Pragas",
+        desc: "Uma infestação de lagartas foi detectada no talhão norte. Qual manejo adotar?",
+        opSustentavel: "Comprar defensivos biológicos (vespas predadoras) [-R$8.000]",
+        opConvencional: "Aplicar defensivo químico pesado de largo espectro [-R$3.000]"
+    },
+    3: {
+        titulo: "Cenário 3: Preparo do Solo para a Próxima Safra",
+        desc: "O solo precisa de reposição de nutrientes para o próximo ciclo de plantio.",
+        opSustentavel: "Fazer rotação de culturas com leguminosas fixadoras [-R$2.000]",
+        opConvencional: "Inserir fertilizantes sintéticos de rápida absorção [-R$6.000]"
+    }
+};
+
+function atualizarTela() {
+    document.getElementById('prod-val').innerText = fazenda.produtividade + "%";
+    document.getElementById('solo-val').innerText = fazenda.solo + "%";
+    document.getElementById('agua-val').innerText = fazenda.agua + "%";
+    document.getElementById('capital-val').innerText = "R$ " + fazenda.capital.toLocaleString('pt-BR');
+}
+
+function adicionarLog(texto, tipo) {
+    const logList = document.getElementById('log-list');
+    const novoItem = document.createElement('li');
+    novoItem.innerHTML = texto;
+    novoItem.className = tipo;
+    logList.insertBefore(novoItem, logList.firstChild);
+}
+
+function processarDecisao(tipoEscolha) {
+    if (fazenda.fase === 1) {
+        if (tipoEscolha === 'sustentavel') {
+            fazenda.capital -= 15000;
+            fazenda.agua += 10;
+            fazenda.produtividade += 5;
+            adicionarLog("✅ Tec. Eficiente: Irrigação por gotejamento economizou água e protegeu o lençol freático.", "positive");
+        } else {
+            fazenda.agua -= 30;
+            fazenda.produtividade -= 10;
+            adicionarLog("⚠️ Alerta: O uso excessivo de aspersão reduziu criticamente a reserva de água local.", "negative");
+        }
+    } 
+    else if (fazenda.fase === 2) {
+        if (tipoEscolha === 'sustentavel') {
+            fazenda.capital -= 8000;
+            fazenda.solo += 10;
+            adicionarLog("✅ Bioinsumos: O controle biológico eliminou as pragas sem matar os polinizadores da região.", "positive");
+        } else {
+            fazenda.capital -= 3000;
+            fazenda.solo -= 25;
+            fazenda.produtividade += 5;
+            adicionarLog("⚠️ Alerta: O químico eliminou as pragas, mas reduziu drasticamente a biodiversidade e saúde do solo.", "negative");
+        }
+    }
+    else if (fazenda.fase === 3) {
+        if (tipoEscolha === 'sustentavel') {
+            fazenda.capital -= 2000;
+            fazenda.solo += 20;
+            fazenda.produtividade += 15;
+            adicionarLog("✅ Sustentável: A rotação de culturas fixou nitrogênio natural no solo, aumentando o potencial futuro.", "positive");
+        } else {
+            fazenda.capital -= 6000;
+            fazenda.solo -= 15;
+            fazenda.produtividade += 10;
+            adicionarLog("⚠️ Alerta: A fertilização sintética trouxe resultado imediato, mas acidificou a terra a longo prazo.", "negative");
+        }
+    }
+
+    fazenda.fase++;
+    atualizarTela();
+
+    if (cenarios[fazenda.fase]) {
+        document.getElementById('event-title').innerText = cenarios[fazenda.fase].titulo;
+        document.getElementById('event-desc').innerText = cenarios[fazenda.fase].desc;
+        document.querySelectorAll('.btn-group button')[0].innerText = cenarios[fazenda.fase].opSustentavel;
+        document.querySelectorAll('.btn-group button')[1].innerText = cenarios[fazenda.fase].opConvencional;
+    } else {
+        renderizarResultadoFinal();
+    }
+}
+
+function renderizarResultadoFinal() {
+    const container = document.getElementById('event-container');
+    let desempenhoFinal = "";
+    
+    if (fazenda.solo >= 90 && fazenda.agua >= 80 && fazenda.capital > 20000) {
+        desempenhoFinal = "🏆 <strong>Excelente Equilíbrio!</strong> Você provou que é possível ter um Agro Forte e um Futuro Sustentável. Sua fazenda é altamente produtiva e preserva o meio ambiente.";
+    } else if (fazenda.capital <= 0) {
+        desempenhoFinal = "❌ <strong>Falência Financeira:</strong> Suas intenções ambientais foram boas, mas faltou planejamento econômico para manter o ecossistema financeiro do produtor rural.";
+    } else {
+        desempenhoFinal = "⚠️ <strong>Desequilíbrio Produtivo:</strong> Você obteve lucro ou produção rápida, mas exauriu os recursos naturais (água/solo). Este modelo não se sustenta no futuro.";
+    }
+
+    container.innerHTML = `
+        <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 5px solid var(--primary);">
+            <h3>Simulação Concluída!</h3>
+            <p style="margin: 15px 0;">${desempenhoFinal}</p>
+            <button class="btn-green" onclick="window.location.reload()">Reiniciar Painel</button>
+        </div>
+    `;
+}
+
+// Inicialização do painel
+atualizarTela();
